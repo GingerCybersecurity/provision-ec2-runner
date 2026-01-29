@@ -27,6 +27,10 @@ inputs:
     description: 'EC2 instance type specification'
     default: 't2.micro'
 
+  volume-size:
+    required: false
+    description: 'Size to use for the volume (in GB). Will use the default volume size of the AMI if not provided.'
+
   iam-instance-profile:
     required: false
     description: 'IAM instance profile name for EC2 instance permissions (requires appropriate AWS permissions)'
@@ -85,6 +89,7 @@ runs:
         INPUT_RUNNER_NAME: ${{ inputs.runner-name }}
         INPUT_RUNNER_LABEL: ${{ inputs.runner-label }}
         INPUT_INSTANCE_TYPE: ${{ inputs.instance-type }}
+        INPUT_VOLUME_SIZE: ${{ inputs.volume-size }}
         INPUT_IAM_INSTANCE_PROFILE: ${{ inputs.iam-instance-profile }}
         INPUT_KEY_NAME: ${{ inputs.key-name }}
         INPUT_SUBNET_ID: ${{ inputs.subnet-id }}
