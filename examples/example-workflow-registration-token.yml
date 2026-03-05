@@ -98,3 +98,6 @@ jobs:
         uses: gingercybersecurity/terminate-ec2-runner
         with:
           instance-id: ${{ needs.start-runner.outputs.instance-id }}
+          cleanup-stale-tag-key: 'ManagedBy'
+          cleanup-stale-tag-value: 'github-actions'
+          cleanup-stale-minutes: 60
